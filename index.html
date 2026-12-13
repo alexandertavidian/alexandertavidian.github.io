@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alexander Tavidian</title>
-<meta name="claude:search" content="A one-page personal website for a data scientist, with an about section, work experience, a featured data science project, skills, education, a resume link and contact details. Clean black-and-white portfolio layout with a large line chart in the header and one yellow highlight. Also known as a portfolio site, personal homepage or online CV.">
+<meta name="claude:search" content="A one-page personal website for a data scientist, with an about section, work experience, a list of data science projects with one featured, skills, education, a resume link and contact details. Clean black-and-white portfolio layout with a large line chart in the header and one yellow highlight. Also known as a portfolio site, personal homepage or online CV.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,6 +65,18 @@ figure{margin:0}
 .metrics span{font-size:13.5px;color:var(--ink2)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
 .tools li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.feat{outline:4px solid var(--hi);outline-offset:-4px}
+.plist{border-top:1px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:clamp(14px,3vw,40px);align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.prow h4{margin:0;font-size:20px;line-height:1.2}
+.prow .kind{color:var(--ink2);font-size:14px;margin-top:4px}
+.prow p{margin:0;max-width:66ch}
+.prow .tools{margin-top:10px}
+.prow .links{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.prow .links a{font-weight:600;white-space:nowrap}
+.prow.on{background:var(--bg);border-radius:12px;padding:22px clamp(14px,2vw,22px);border:0;margin:10px 0;box-shadow:inset 6px 0 0 var(--hi)}
+.prow .badge{display:inline-block;background:var(--hi);color:var(--onhi);font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:3px}
+@media(max-width:760px){.prow{grid-template-columns:minmax(0,1fr)}.prow .links{flex-direction:row;align-items:flex-start;flex-wrap:wrap;gap:16px}}
 .shot{background:#fff;border-radius:14px;padding:12px}
 .shot+.shot{margin-top:16px}
 .note{font-size:13.5px;color:var(--ink2);margin-top:12px}
@@ -96,7 +108,7 @@ footer{font-size:14px;color:var(--ink2)}
 </div>
 <figure class="chart">
 <svg id="hc" role="img" aria-label="Line chart: share of NYC departures disrupted rises from 7 percent at 5 AM to 40 percent at 9 PM"></svg>
-<figcaption>From my project: the share of NYC departures that leave 15+ minutes late or get cancelled, by scheduled hour. 336,776 flights, 2013.</figcaption>
+<figcaption>From my flight delay project: the share of NYC departures that leave 15+ minutes late or get cancelled, by scheduled hour. 336,776 flights, 2013.</figcaption>
 </figure>
 </div></header>
 
@@ -129,27 +141,30 @@ footer{font-size:14px;color:var(--ink2)}
 </div></section>
 
 <section class="band proj" id="projects"><div class="wrap">
-<h2>Featured project</h2>
+<h2>Projects</h2>
+<p class="lede" style="margin:6px 0 clamp(24px,3vw,36px)">Everything here is open source on GitHub, with tested code, a written write-up and a live page you can click through.</p>
 <div class="pgrid">
-<article class="card">
-<span class="tag">Machine learning · SQL · Analytics</span>
-<h3 style="font-size:clamp(24px,2.4vw,30px)">NYC Flight Disruption Risk</h3>
-<p style="margin-top:12px">Which departures are going to go wrong, and why? I built a DuckDB warehouse from 336,776 flights out of JFK, LaGuardia and Newark joined to hourly weather and aircraft data, then trained a model that ranks flights by their risk of leaving 15+ minutes late or being cancelled, tested on months it never saw.</p>
+<article class="card feat">
+<span class="tag">Featured project</span>
+<h3 style="font-size:clamp(26px,2.6vw,34px)">A/B Testing Toolkit</h3>
+<p style="margin-top:12px">Run online experiments the way large product companies do. I built a tested Python library for A/B test analysis and used it on a 240,000-user experiment on a streaming app's home screen, with simulations that prove each method does what it claims.</p>
 <div class="metrics">
-<div><b>0.76</b><span>ROC AUC on unseen months (baseline 0.67)</span></div>
-<div><b>3.2×</b><span>lift in the riskiest 10% of flights</span></div>
-<div><b>32%</b><span>of disruptions caught by flagging 10% of flights</span></div>
+<div><b>38%</b><span>fewer users needed, using each user's past behaviour (CUPED)</span></div>
+<div><b>22% → 1%</b><span>false winners from daily peeking, fixed with always-valid tests</span></div>
+<div><b>0.30 → 0.02</b><span>p-value on the same data, a real win that would have been missed</span></div>
 </div>
-<p>Also in the project: bootstrap confidence intervals that respect storm days, airline rankings adjusted for each carrier's schedule, SHAP explanations, a calibration check and an interactive dashboard.</p>
-<ul class="tools"><li>Python</li><li>SQL (DuckDB)</li><li>LightGBM</li><li>scikit-learn</li><li>pandas</li><li>Plotly</li><li>Matplotlib</li></ul>
-<div class="btns"><a class="btn solid" id="repo" href="#projects">Code on GitHub</a><a class="btn" id="dash" href="#projects">Live dashboard</a></div>
-<p class="note" id="pending">GitHub and dashboard links go live once the repository is published.</p>
+<p>Also in the project: delta-method errors for click-through rate, sample ratio mismatch checks, segment effects with false discovery control, and an interactive test-planning calculator.</p>
+<ul class="tools"><li>Python</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>pytest</li><li>Plotly</li><li>Statistics</li></ul>
+<div class="btns"><a class="btn solid" href="https://github.com/alexandertavidian/ab-testing-toolkit" target="_blank" rel="noopener">Code on GitHub</a><a class="btn" href="https://alexandertavidian.github.io/ab-testing-toolkit/" target="_blank" rel="noopener">Experiment readout</a></div>
 </article>
 <div>
-<figure class="shot"><img src="project-capture.png" alt="Capture curve: the day-of model catches far more disruptions than the historical baseline at every flagging rate" loading="lazy"></figure>
-<figure class="shot"><img src="project-visibility.png" alt="Disruption rate by visibility: 42 percent under 1 mile versus 22 percent on clear days" loading="lazy"></figure>
+<figure class="shot"><img src="ab-monitoring.png" alt="Daily experiment monitoring: early estimates overstated the lift, the always-valid interval narrows toward the true effect" loading="lazy"></figure>
+<figure class="shot"><img src="ab-cuped.png" alt="Power curves: CUPED makes the same test detect smaller lifts" loading="lazy"></figure>
 </div>
 </div>
+
+<h3 style="margin:clamp(40px,6vw,72px) 0 6px;font-size:clamp(22px,2.2vw,28px)">All projects</h3>
+<div class="plist" id="plist"></div>
 </div></section>
 
 <section class="band" id="skills"><div class="wrap">
@@ -198,17 +213,19 @@ const jobs=[
   "Researched 12 industry verticals and analyzed 200+ prospects in Python; gap analyses led to 3 new client acquisitions worth $380K."]}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const projects=[
+{n:"A/B Testing Toolkit",k:"Experimentation · Statistics",feat:true,d:"Python library for analyzing A/B tests: CUPED variance reduction, delta-method ratio metrics, always-valid sequential tests and sample ratio checks, applied to a 240,000-user streaming experiment and validated by simulation.",t:["Python","SciPy","pandas","pytest","Plotly"],code:"https://github.com/alexandertavidian/ab-testing-toolkit",live:"https://alexandertavidian.github.io/ab-testing-toolkit/",ll:"Experiment readout"},
+{n:"NYC Flight Disruption Risk",k:"Machine learning · SQL",d:"DuckDB warehouse of 336,776 flights joined to hourly weather and aircraft data, and a LightGBM model that ranks departures by risk of a 15+ minute delay or cancellation (ROC AUC 0.76 on unseen months).",t:["Python","SQL (DuckDB)","LightGBM","scikit-learn","SHAP"],code:"https://github.com/alexandertavidian/flight-delay-risk",live:"https://alexandertavidian.github.io/flight-delay-risk/",ll:"Live dashboard"}
+];
+document.getElementById("plist").innerHTML=projects.map(p=>`<div class="prow${p.feat?" on":""}"><div><h4>${esc(p.n)}${p.feat?'<span class="badge">Featured</span>':""}</h4><div class="kind">${esc(p.k)}</div></div><div><p>${esc(p.d)}</p><ul class="tools">${p.t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="links"><a href="${p.code}" target="_blank" rel="noopener">Code on GitHub</a><a href="${p.live}" target="_blank" rel="noopener">${esc(p.ll)}</a></div></div>`).join("");
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<div class="job"><div class="when">${esc(j.w)}</div><div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
 
 const skills=[
  ["Languages and data",["Python","SQL","Java","Spark","Jupyter Notebook","Flume","DataFlow"]],
  ["Analytics and BI",["Tableau","Google Analytics","Social media analytics","Dashboards and automated reporting","KPI design"]],
- ["Methods",["A/B testing","Audience segmentation","Quantitative analysis","Survey design","Market and competitive research","Machine learning"]]];
+ ["Methods",["A/B testing (CUPED, sequential tests)","Audience segmentation","Quantitative analysis","Survey design","Market and competitive research","Machine learning"]]];
 document.getElementById("sk").innerHTML=skills.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul class="tools">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-// Set these two once the repository and its GitHub Pages dashboard are live.
-const REPO_URL="https://github.com/alexandertavidian/flight-delay-risk", DASH_URL="https://alexandertavidian.github.io/flight-delay-risk/";
-if(REPO_URL){document.getElementById("repo").href=REPO_URL;document.getElementById("dash").href=DASH_URL;document.getElementById("pending").remove();}
 
 const hours=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
 const rate=[.068,.093,.097,.131,.139,.159,.178,.205,.24,.259,.303,.319,.331,.338,.382,.392,.402,.346];
